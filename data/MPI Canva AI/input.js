@@ -101,7 +101,7 @@ export default {
       type: "pilihan-banyak",
       opsi: "strukturSlide",
       penomoran: "Slide",
-      baris: 7,
+      isiSendiri: false,
       wajib: true,
       terpilih: [
         "halaman cover dengan judul",
@@ -115,6 +115,17 @@ export default {
         "halaman untuk kuis",
         "penutup dan ucapan terima kasih",
       ],
+    },
+
+    {
+      name: "materislide",
+      label: "Materi dan sub materi per slide",
+      kelompok: "Struktur slide",
+      type: "teks-panjang",
+      baris: 6,
+      opsional: true,
+      catatan: "Tulis isi tiap slide materi sesuai keinginan Anda, satu baris per slide. Kosongkan = ditentukan AI.",
+      placeholder: "Contoh sistem ekskresi:\nSlide materi 1: hati\nSlide materi 2: ginjal\nSlide materi 3: kulit\nSlide materi 4: paru-paru",
     },
 
     // ---------------- Pengaturan media ----------------
