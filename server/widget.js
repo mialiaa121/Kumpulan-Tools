@@ -17,8 +17,9 @@ body{
   margin:0; font-family:'Fredoka',ui-rounded,'Segoe UI',system-ui,sans-serif;
   font-size:15px; line-height:1.5; color:var(--text);
   background:radial-gradient(120% 60% at 50% -10%,rgba(127,86,240,.22),transparent 60%),var(--bg);
-  border:1px solid var(--line); border-radius:22px; overflow:hidden;
+  border:1px solid var(--line); border-radius:22px; overflow-x:hidden; overflow-y:auto;
 }
+html{overflow-y:auto}
 button,input,textarea,select{font:inherit}
 button{color:inherit}
 
@@ -121,8 +122,16 @@ const CLIENT = String.raw`(function () {
   const arrow =
     '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
 
+  // Form panjang: batasi tinggi widget sesuai batas ChatGPT supaya isinya bisa di-scroll.
+  const fitHeight = () => {
+    try {
+      const mh = Number(host().maxHeight);
+      document.body.style.maxHeight = mh > 0 ? mh + "px" : "";
+    } catch (e) {}
+  };
   const resize = () => {
     try {
+      fitHeight();
       const h = host();
       if (typeof h.notifyIntrinsicHeight === "function") h.notifyIntrinsicHeight();
     } catch (e) {}
@@ -379,7 +388,15 @@ const CLIENT = String.raw`(function () {
       }
     });
     window.scrollTo({ top: 0 });
+    document.body.scrollTop = 0;
     resize();
+    // Form panjang lebih nyaman di layar penuh (kalau ChatGPT mengizinkan).
+    try {
+      const h = host();
+      if (t.fields.length > 8 && typeof h.requestDisplayMode === "function" && h.displayMode !== "fullscreen") {
+        Promise.resolve(h.requestDisplayMode({ mode: "fullscreen" })).catch(() => {});
+      }
+    } catch (e) {}
   }
 
   function setStatus(msg, kind) {
