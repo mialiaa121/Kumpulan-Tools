@@ -32,8 +32,11 @@ Karena knowledge adalah produk, endpoint bisa dikunci. Di Cloudflare: Worker →
 tambah secret `MCP_KEY` berisi teks rahasia. Lalu pakai URL `.../mcp?key=TEKS_RAHASIA` di ChatGPT.
 
 ## Menambah / mengubah tools (sama seperti sebelumnya)
+Tipe kolom: `teks`, `teks-panjang`, `pilihan` (dropdown), `pilihan-banyak` (centang, bisa lebih dari satu; tambahkan `penomoran: "Slide"` agar hasilnya bernomor).
 Salin `data/_template`, ganti namanya, isi `input.js`, `opsi.js`, `prompt.js`. Commit, lalu Cloudflare deploy ulang.
 Format ketiga file itu tidak berubah. Folder berawalan `_` tidak tampil.
+
+**Skill tambahan (file md):** taruh file `.md` atau `.txt` di folder tools (misalnya `data/MPI Canva AI/skill.md`). Isinya dibaca otomatis dan ditambahkan setelah knowledge dari `prompt.js` sebagai SKILL TAMBAHAN yang memperkuatnya (kalau bertentangan, md yang diikuti). Beberapa file diurutkan sesuai nama file. Tanpa file md, yang dipakai hanya `prompt.js`. File berawalan `_` dan `README.md` diabaikan. Contoh ada di `data/_template/skill.md`.
 Setelah menambah tools baru, buka pengaturan app di ChatGPT lalu Refresh agar daftarnya terbaca ulang.
 
 ## Teks tampilan
