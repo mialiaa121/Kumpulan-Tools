@@ -126,13 +126,26 @@ function resolveInputs(inputs, opsi, where) {
   });
 }
 
-function readLooseKnowledge(dir) {
+// File .md / .txt di folder tools = skill tambahan. Dibaca urut sesuai nama file (angka dihitung sebagai angka).
+// Nama file yang diawali "_" dan README.md diabaikan. Frontmatter (--- ... ---) di awal file dibuang,
+// dan "name:" di dalamnya dipakai sebagai judul kalau ada.
+function readSkillFiles(dir) {
   return fs
     .readdirSync(dir)
-    .filter((f) => /\.(md|txt)$/i.test(f) && !f.startsWith("_"))
+    .filter((f) => /\.(md|txt)$/i.test(f) && !f.startsWith("_") && !/^readme\.(md|txt)$/i.test(f))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((f) => fs.readFileSync(path.join(dir, f), "utf8").replace(/^\uFEFF/, "").trim())
-    .filter(Boolean);
+    .map((f) => {
+      let text = fs.readFileSync(path.join(dir, f), "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim();
+      let title = f.replace(/\.(md|txt)$/i, "");
+      const fm = text.match(/^---\n([\s\S]*?)\n---\n?/);
+      if (fm) {
+        const name = fm[1].match(/^name:\s*(.+)$/m);
+        if (name) title = name[1].trim().replace(/^["']|["']$/g, "");
+        text = text.slice(fm[0].length).trim();
+      }
+      return { name: title, file: f, text };
+    })
+    .filter((x) => x.text);
 }
 
 async function importData(dir, file) {
@@ -147,12 +160,10 @@ async function loadTool(dir, folder) {
     const opsi = await importData(dir, "opsi.js");
     const prompt = await importData(dir, "prompt.js");
 
-    let parts = Array.isArray(prompt.knowledge)
-      ? prompt.knowledge
-      : prompt.knowledge
-      ? [prompt.knowledge]
-      : readLooseKnowledge(dir);
+    // Knowledge dari prompt.js tetap dipakai. File md/txt di folder yang sama ditambahkan sebagai skill tambahan.
+    let parts = Array.isArray(prompt.knowledge) ? prompt.knowledge : prompt.knowledge ? [prompt.knowledge] : [];
     parts = parts.map((t) => String(t).trim()).filter(Boolean);
+    const skills = readSkillFiles(dir);
 
     return {
       id: slugify(folder),
@@ -163,6 +174,7 @@ async function loadTool(dir, folder) {
       fields: resolveInputs(input.inputs, opsi, `${where}/input.js`),
       instruction: String(prompt.instruction || "").trim(),
       knowledge: parts.join("\n\n---\n\n"),
+      skills,
     };
   } catch (err) {
     throw new Error(`Ada masalah di folder ${where}: ${err.message}`);
