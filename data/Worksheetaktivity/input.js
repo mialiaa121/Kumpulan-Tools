@@ -2,7 +2,7 @@ export default {
   label: "Worksheet Activity",
   description: "Generator workbook aktivitas anak berdasarkan tema, usia, gaya visual, dan jumlah halaman.",
   cover: "",
-  order: 1,
+  order: 6,
   inputs: [
     {
       name: "theme",
