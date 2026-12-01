@@ -173,6 +173,8 @@ const CLIENT = String.raw`(function () {
 
   const flat = (f) => (f.groups || []).reduce((acc, g) => acc.concat(g.items), []);
   const OTHER = "__other__";
+  // Pilihan bernama "Isi sendiri…" atau "Lainnya…" membuka kotak ketik untuk user.
+  const isOtherOpt = (v) => /^(isi sendiri|lainnya)/i.test(String(v).trim());
   // Kotak teks "bisa diedit" hanya untuk kolom pilihan biasa. Dropdown bertingkat, chip, dan "Lainnya" tidak memakainya.
   const hasCustom = (f) => f.allowCustom && !f.chip && !f.deps && !f.other;
 
@@ -189,7 +191,10 @@ const CLIENT = String.raw`(function () {
       control =
         '<div class="chips" id="c-' + i + '" role="group" aria-label="' + esc(f.label) + '">' +
         flat(f).map((o) => '<button type="button" class="chip" aria-pressed="false" data-v="' + esc(o) + '">' + esc(o) + "</button>").join("") +
-        "</div>" + (f.type === "multi" ? '<small class="hint">Boleh pilih lebih dari satu.</small>' : "");
+        "</div>" + (f.type === "multi" ? '<small class="hint">Boleh pilih lebih dari satu.</small>' : "") +
+        (flat(f).some(isOtherOpt)
+          ? '<textarea class="other" id="o-' + i + '" rows="2" hidden placeholder="' + esc(f.customPlaceholder) + '" aria-label="' + esc(f.label) + ' (tulis sendiri)"></textarea>'
+          : "");
     } else if (f.type === "multi") {
       const boxes = (f.groups || [])
         .map((g) =>
@@ -297,13 +302,23 @@ const CLIENT = String.raw`(function () {
       // Chip (pilih satu atau banyak)
       if (f.chip) {
         const btns = field.querySelectorAll(".chip");
+        const box = document.getElementById("o-" + i);
         const paint = (picked) => btns.forEach((b) => b.setAttribute("aria-pressed", picked.indexOf(b.dataset.v) >= 0 ? "true" : "false"));
+        // Pilihan "Isi sendiri" diganti dengan teks yang diketik user.
+        const textOf = (v) => (isOtherOpt(v) ? (box ? box.value.trim() : "") : v);
+        const showBox = (picked) => {
+          if (!box) return;
+          const on = picked.some(isOtherOpt);
+          box.hidden = !on;
+          if (on) resize();
+        };
         if (f.type === "multi") {
           let picked = (f.defaultPicks || []).filter((p) => flat(f).indexOf(p) >= 0);
           const apply = () => {
             picked = flat(f).filter((o) => picked.indexOf(o) >= 0);
             paint(picked);
-            set(picked.join(", "));
+            showBox(picked);
+            set(picked.map(textOf).filter(Boolean).join(", "));
           };
           btns.forEach((b) =>
             b.addEventListener("click", () => {
@@ -311,15 +326,24 @@ const CLIENT = String.raw`(function () {
               if (k >= 0) picked.splice(k, 1);
               else picked.push(b.dataset.v);
               apply();
+              if (box && !box.hidden && k < 0 && isOtherOpt(b.dataset.v)) box.focus();
             })
           );
+          if (box) box.addEventListener("input", apply);
           apply();
         } else {
+          let cur = "";
           const pick = (v) => {
+            cur = v;
             paint([v]);
-            set(v);
+            showBox([v]);
+            set(textOf(v));
           };
-          btns.forEach((b) => b.addEventListener("click", () => pick(b.dataset.v)));
+          btns.forEach((b) => b.addEventListener("click", () => {
+            pick(b.dataset.v);
+            if (box && isOtherOpt(b.dataset.v)) box.focus();
+          }));
+          if (box) box.addEventListener("input", () => set(textOf(cur)));
           if (f.defaultChoice) pick(f.defaultChoice);
         }
         return;
