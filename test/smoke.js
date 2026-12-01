@@ -31,7 +31,7 @@ assert.ok(r.json.result.tools[0]._meta["openai/outputTemplate"]);
 r = await rpc("resources/read", { uri: "ui://widget/egrow-tools-v1.html" });
 const c = r.json.result.contents[0];
 assert.equal(c.mimeType, "text/html+skybridge");
-assert.ok(c.text.includes("Fredoka") && c.text.includes("openai:set_globals"));
+assert.ok(c.text.includes("Inter") && c.text.includes("openai:set_globals"));
 
 r = await rpc("tools/call", { name: "tampilkan_tools", arguments: {} });
 const meta = r.json.result._meta.catalog;
