@@ -5,7 +5,7 @@ export default {
   label: "Series",
   description: "",
   cover: "",
-  order: 3,
+  order: 9,
 
   inputs: [
   {
