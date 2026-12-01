@@ -1,0 +1,171 @@
+// Membaca folder data/ (input.js, opsi.js, prompt.js per tools) dan data/_site.md.
+// Format file data TIDAK berubah dari versi Next.js sebelumnya.
+// Folder atau file di data/ yang namanya diawali "_" diabaikan.
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DATA = path.join(ROOT, "data");
+
+const unwrap = (mod) => (mod && mod.default !== undefined ? mod.default : mod);
+const slugify = (t) =>
+  String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tools";
+
+function splitFrontmatter(raw) {
+  const text = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const match = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const meta = {};
+  if (match) {
+    for (const line of match[1].split("\n")) {
+      if (line.trim().startsWith("#")) continue;
+      const i = line.indexOf(":");
+      if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    }
+  }
+  return meta;
+}
+
+// ---------- Site (_site.md) ----------
+
+const MIME = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", svg: "image/svg+xml", gif: "image/gif" };
+
+// Logo ditanam langsung ke widget (data URI) supaya tidak butuh izin domain di ChatGPT.
+// Cari di folder data/ dulu, lalu public/. Alamat https:// dipakai apa adanya.
+function resolveLogo(value) {
+  if (!value) return { src: "", origin: "" };
+  if (/^https?:\/\//.test(value)) return { src: value, origin: new URL(value).origin };
+  const name = value.replace(/^\/+/, "");
+  for (const dir of [DATA, path.join(ROOT, "public")]) {
+    const file = path.join(dir, name);
+    if (fs.existsSync(file)) {
+      const ext = path.extname(file).slice(1).toLowerCase();
+      const b64 = fs.readFileSync(file).toString("base64");
+      return { src: `data:${MIME[ext] || "image/png"};base64,${b64}`, origin: "" };
+    }
+  }
+  return { src: "", origin: "" };
+}
+
+function loadSite() {
+  const file = ["_site.md", "_site.txt"].map((f) => path.join(DATA, f)).find((f) => fs.existsSync(f));
+  const meta = file ? splitFrontmatter(fs.readFileSync(file, "utf8")) : {};
+  const logo = resolveLogo(meta.logo);
+  return {
+    brand: meta.brand || "Egrow",
+    tagline: meta.tagline || "",
+    title: meta.title || "Pilih Tools",
+    backLabel: meta.back_label || "Kembali",
+    startLabel: meta.start_label || "Mulai",
+    logo: logo.src,
+    logoOrigin: logo.origin,
+  };
+}
+
+// ---------- Tools ----------
+
+function toGroups(list) {
+  if (Array.isArray(list)) return list.length ? [{ label: "", items: list.map(String) }] : [];
+  if (list && typeof list === "object") {
+    return Object.entries(list)
+      .map(([label, items]) => ({ label, items: (items || []).map(String) }))
+      .filter((g) => g.items.length);
+  }
+  return [];
+}
+
+const TYPE_ALIAS = {
+  teks: "text", text: "text",
+  "teks-panjang": "textarea", textarea: "textarea",
+  pilihan: "choice", choice: "choice",
+};
+
+function resolveInputs(inputs, opsi, where) {
+  return (inputs || []).map((it) => {
+    const label = it.label || it.name || "Kolom";
+    const type = TYPE_ALIAS[it.type || "teks-panjang"];
+    if (!type) throw new Error(`${where}: tipe "${it.type}" tidak dikenal. Pakai: teks, teks-panjang, atau pilihan.`);
+    const listKey = it.opsi || it.options;
+    if (type === "choice" && listKey && !(listKey in opsi)) {
+      throw new Error(`${where}: daftar opsi "${listKey}" tidak ada di opsi.js.`);
+    }
+    return {
+      name: it.name || slugify(label),
+      label,
+      type,
+      required: Boolean(it.wajib || it.required),
+      placeholder: it.placeholder || "",
+      initial: type === "choice" ? "" : String(it.isi ?? ""),
+      rows: it.baris || it.rows || 0,
+      groups: type === "choice" ? toGroups(opsi[listKey]) : [],
+      allowCustom: it.isiSendiri !== false,
+      customPlaceholder: it.placeholderIsiSendiri || `Tulis ${label.toLowerCase()} sendiri`,
+    };
+  });
+}
+
+function readLooseKnowledge(dir) {
+  return fs
+    .readdirSync(dir)
+    .filter((f) => /\.(md|txt)$/i.test(f) && !f.startsWith("_"))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((f) => fs.readFileSync(path.join(dir, f), "utf8").replace(/^\uFEFF/, "").trim())
+    .filter(Boolean);
+}
+
+async function importData(dir, file) {
+  const full = path.join(dir, file);
+  return fs.existsSync(full) ? unwrap(await import(pathToFileURL(full).href)) || {} : {};
+}
+
+async function loadTool(dir, folder) {
+  const where = `data/${folder}`;
+  try {
+    const input = await importData(dir, "input.js");
+    const opsi = await importData(dir, "opsi.js");
+    const prompt = await importData(dir, "prompt.js");
+
+    let parts = Array.isArray(prompt.knowledge)
+      ? prompt.knowledge
+      : prompt.knowledge
+      ? [prompt.knowledge]
+      : readLooseKnowledge(dir);
+    parts = parts.map((t) => String(t).trim()).filter(Boolean);
+
+    return {
+      id: slugify(folder),
+      folder,
+      label: input.label || folder,
+      description: input.description || "",
+      order: Number(input.order) || 999,
+      fields: resolveInputs(input.inputs, opsi, `${where}/input.js`),
+      instruction: String(prompt.instruction || "").trim(),
+      knowledge: parts.join("\n\n---\n\n"),
+    };
+  } catch (err) {
+    throw new Error(`Ada masalah di folder ${where}: ${err.message}`);
+  }
+}
+
+export async function loadCatalogFromDisk() {
+  const tools = [];
+  for (const e of fs.readdirSync(DATA, { withFileTypes: true })) {
+    if (!e.isDirectory() || e.name.startsWith("_")) continue;
+    const dir = path.join(DATA, e.name);
+    if (!fs.existsSync(path.join(dir, "input.js"))) {
+      console.warn(`[egrow] data/${e.name} dilewati: tidak ada input.js`);
+      continue;
+    }
+    tools.push(await loadTool(dir, e.name));
+  }
+  tools.sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
+  const seen = new Set();
+  for (const t of tools) {
+    let id = t.id, n = 2;
+    while (seen.has(id)) id = `${t.id}-${n++}`;
+    t.id = id;
+    seen.add(id);
+  }
+  return { site: loadSite(), tools };
+}
