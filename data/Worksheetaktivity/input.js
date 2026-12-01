@@ -1,81 +1,67 @@
+// INPUT: kolom yang diisi user untuk membuat Worksheet Activity.
+
 export default {
+  // Nama di kartu pilihan
   label: "Worksheet Activity",
-  description: "Generator workbook aktivitas anak berdasarkan tema, usia, gaya visual, dan jumlah halaman.",
-  cover: "",
-  order: 6,
+
+  // Penjelasan singkat di halaman brief
+  description: "Buat workbook aktivitas anak lengkap dengan cover depan, cover belakang, dan halaman worksheet sesuai tema serta usia anak.",
+
+  // Sampul kartu (opsional)
+  // cover: "worksheet-activity.jpg",
+
+  // Warna sampul kartu
+  color: "#D3B0E8",
+
+  // Urutan tampil di halaman awal
+  order: 1,
+
+  // Daftar kolom, urutannya = urutan di form.
   inputs: [
     {
       name: "theme",
       label: "Tema Workbook",
-      kelompok: "Informasi Workbook",
       type: "teks",
       wajib: true,
       placeholder: "Contoh: Dinosaurus, Hewan Laut, Luar Angkasa",
-      catatan: "Tema utama yang menjadi dasar seluruh ilustrasi dan aktivitas workbook."
     },
     {
       name: "visualStyle",
       label: "Gaya Visual",
-      kelompok: "Desain",
       type: "pilihan",
       opsi: "gayaVisual",
       wajib: true,
-      bawaan: "3D Cartoon Cute",
-      catatan: "Gunakan satu gaya visual secara konsisten pada cover depan, cover belakang, dan semua halaman aktivitas."
+      placeholder: "Pilih gaya visual",
     },
     {
       name: "customStyle",
-      label: "Gaya Visual Sendiri",
-      kelompok: "Desain",
+      label: "Gaya Visual Sendiri (opsional)",
       type: "teks",
       wajib: false,
-      opsional: true,
-      isiSendiri: true,
-      tampil: "Jika Gaya Visual = Gaya Sendiri",
-      bergantung: {
-        input: "visualStyle",
-        nilai: "Gaya Sendiri"
-      },
-      placeholder: "Contoh: 3D cartoon pastel dengan tekstur lembut",
-      catatan: "Isi hanya jika memilih opsi Gaya Sendiri."
+      placeholder: "Isi jika memilih Gaya Sendiri. Contoh: 3D cartoon pastel dengan tekstur lembut",
     },
     {
       name: "age",
       label: "Usia Anak",
-      kelompok: "Target Pengguna",
       type: "pilihan",
       opsi: "usiaAnak",
       wajib: true,
-      bawaan: "3–4 tahun",
-      catatan: "Tingkat kesulitan aktivitas harus sesuai dengan rentang usia yang dipilih."
+      placeholder: "Pilih usia anak",
     },
     {
       name: "customAge",
-      label: "Usia Anak Sendiri",
-      kelompok: "Target Pengguna",
+      label: "Usia Anak Sendiri (opsional)",
       type: "teks",
       wajib: false,
-      opsional: true,
-      isiSendiri: true,
-      tampil: "Jika Usia Anak = Isi sendiri",
-      bergantung: {
-        input: "age",
-        nilai: "Isi sendiri"
-      },
-      placeholder: "Contoh: 3,5 tahun atau 8 tahun",
-      catatan: "Tuliskan usia anak secara spesifik."
+      placeholder: "Isi jika memilih Isi sendiri. Contoh: 3,5 tahun atau 8 tahun",
     },
     {
       name: "pages",
       label: "Jumlah Halaman",
-      kelompok: "Struktur Workbook",
-      type: "angka",
+      type: "teks",
       wajib: true,
-      bawaan: 10,
-      minimal: 3,
-      maksimal: 60,
-      placeholder: "Minimal 3 halaman",
-      catatan: "Halaman 1 wajib Cover Depan, halaman 2 wajib Cover Belakang. Halaman 3 sampai seterusnya berisi aktivitas."
-    }
-  ]
+      isi: "10",
+      placeholder: "Minimal 3, maksimal 60 halaman",
+    },
+  ],
 };
