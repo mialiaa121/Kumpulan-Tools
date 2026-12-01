@@ -142,7 +142,7 @@ export default {
     "narasi teks dan ajakan untuk belajar",
     "petunjuk penggunaan dan navigasi",
     "pilihan menu",
-    "identitas modul (judul, jenjang, kelas, mata pelajaran)q",
+    "identitas modul (judul, jenjang, kelas, mata pelajaran)",
     "capaian dan tujuan pembelajaran",
     "apersepsi atau pertanyaan pemantik",
     "peta konsep",
@@ -224,7 +224,6 @@ export default {
   "rasio": [
     "16:9",
     "9:16"
-  ],
   ],
   "fiturTambahan": [
     "Tombol navigasi Home",
