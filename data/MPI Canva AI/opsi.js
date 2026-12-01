@@ -70,8 +70,8 @@ export default {
       "Bahasa Inggris",
       "PJOK",
       "Seni dan Budaya",
-      "Informatika",
-      "Muatan Lokal / Bahasa Daerah"
+      "Muatan Lokal / Bahasa Daerah",
+      "Isi sendiri"
     ],
     "SMP / MTs": [
       "Pendidikan Agama dan Budi Pekerti",
@@ -85,7 +85,7 @@ export default {
       "PJOK",
       "Seni dan Budaya",
       "Prakarya",
-      "Bahasa Daerah"
+      "Isi Sendiri"
     ],
     "SMA / MA / SMK": [
       "Pendidikan Agama dan Budi Pekerti",
@@ -108,7 +108,8 @@ export default {
       "Projek IPAS",
       "Dasar-dasar Program Keahlian (SMK)",
       "Mata pelajaran kejuruan (SMK)",
-      "Prakarya dan Kewirausahaan"
+      "Prakarya dan Kewirausahaan",
+      "Isi Sendiri"
     ],
     "Mahasiswa / Perguruan Tinggi": [
       "Pendidikan Pancasila",
@@ -132,33 +133,27 @@ export default {
       "Metodologi Penelitian",
       "Kewirausahaan",
       "Pengantar Pendidikan",
-      "Strategi dan Media Pembelajaran"
+      "Strategi dan Media Pembelajaran",
+      "Isi Sendiri"
     ]
   },
   "strukturSlide": [
     "halaman cover dengan judul",
     "narasi teks dan ajakan untuk belajar",
     "petunjuk penggunaan dan navigasi",
-    "pilihan menu yang terdiri dari tujuan pembelajaran, materi pembelajaran, video dan kuis",
-    "identitas modul (judul, jenjang, kelas, mata pelajaran)",
+    "pilihan menu",
+    "identitas modul (judul, jenjang, kelas, mata pelajaran)q",
     "capaian dan tujuan pembelajaran",
     "apersepsi atau pertanyaan pemantik",
     "peta konsep",
     "materi pembelajaran meliputi pengertian",
     "materi pembelajaran (penjelasan rinci dan sub materi)",
-    "contoh dan ilustrasi dalam kehidupan sehari-hari",
-    "studi kasus atau permasalahan kontekstual",
-    "fakta menarik",
-    "aktivitas atau eksperimen sederhana",
     "halaman untuk video pembelajaran",
-    "latihan interaktif",
-    "tugas atau proyek",
     "halaman untuk kuis",
     "rangkuman materi",
     "refleksi diri",
     "glosarium",
-    "penutup dan ucapan terima kasih",
-    "daftar pustaka dan sumber gambar"
+    "Profil Pengembang",
   ],
   "gayaVisual": [
     "Otomatis dipilihkan AI",
@@ -227,27 +222,13 @@ export default {
   ],
   "rasio": [
     "16:9",
-    "4:3",
-    "9:16",
-    "1:1"
+    "9:16"
   ],
-  "kesulitan": [
-    "Mudah",
-    "Sedang",
-    "Sulit",
-    "Campuran (mudah → sulit bertahap)"
   ],
   "fiturTambahan": [
-    "Tombol navigasi Home, Kembali, dan Lanjut",
-    "Tombol musik latar",
-    "Narasi bersuara",
-    "Karakter pemandu (maskot)",
-    "Efek animasi dan transisi",
-    "Bintang dan poin"
-  ],
-  "generator": [
-    "Canva AI",
-    "Gemini",
-    "ChatGPT"
+    "Tombol navigasi Home",
+    "Tombol Navigasi Lanjut",
+    "Tombol Navigasi Kembali",
+    "Isi sendiri"
   ]
 };
