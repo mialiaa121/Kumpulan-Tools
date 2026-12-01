@@ -62,6 +62,11 @@ input::placeholder,textarea::placeholder{color:#6f6590}
 textarea{resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(178,75,232,.25)}
 .field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--err);background:rgba(255,107,122,.08)}
+.checks{display:grid;gap:2px;max-height:272px;overflow:auto;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;font-size:.9rem;color:var(--soft);cursor:pointer;line-height:1.35}
+.check input{flex:none;width:18px;height:18px;margin:1px 0 0;padding:0;accent-color:#b24be8;cursor:pointer}
+.check-group{margin:8px 0 2px;font-size:.76rem;color:var(--muted);letter-spacing:.06em}
+.hint{color:var(--muted);font-size:.8rem}
 .error{display:none;color:var(--err);font-size:.85rem;font-weight:500}
 .field.invalid .error{display:block}
 
@@ -152,6 +157,19 @@ const CLIENT = String.raw`(function () {
       control = '<textarea id="' + id + '" rows="' + rows + '" placeholder="' + esc(f.placeholder) + '"></textarea>';
     } else if (f.type === "text") {
       control = '<input id="' + id + '" type="text" placeholder="' + esc(f.placeholder) + '">';
+    } else if (f.type === "multi") {
+      const boxes = (f.groups || [])
+        .map((g) =>
+          (g.label ? '<p class="check-group">' + esc(g.label) + "</p>" : "") +
+          g.items.map((o) => '<label class="check"><input type="checkbox" value="' + esc(o) + '"><span>' + esc(o) + "</span></label>").join("")
+        )
+        .join("");
+      control =
+        '<div class="checks" role="group" aria-label="' + esc(f.label) + '">' + boxes + "</div>" +
+        '<small class="hint">Boleh pilih lebih dari satu.</small>' +
+        (f.allowCustom
+          ? '<textarea id="' + id + '" rows="' + (f.rows || 5) + '" aria-label="' + esc(f.label) + ' (bisa diedit)" placeholder="' + esc(f.customPlaceholder) + '"></textarea>'
+          : "");
     } else {
       const opts = (f.groups || [])
         .map((g) => {
@@ -211,6 +229,21 @@ const CLIENT = String.raw`(function () {
             sel.value = all.indexOf(main.value) >= 0 ? main.value : "";
           }
         });
+      }
+      if (f.type === "multi") {
+        const boxes = field.querySelectorAll(".check input");
+        const compose = () => {
+          const picked = [];
+          boxes.forEach((bx) => {
+            if (bx.checked) picked.push(bx.value);
+          });
+          const text = picked
+            .map((p, n) => (f.prefix ? f.prefix + " " + (n + 1) + " : " + p + "." : p))
+            .join(f.prefix ? " " : ", ");
+          set(text);
+          if (main) main.value = text;
+        };
+        boxes.forEach((bx) => bx.addEventListener("change", compose));
       }
       if (sel) {
         sel.addEventListener("change", () => {

@@ -79,15 +79,16 @@ const TYPE_ALIAS = {
   teks: "text", text: "text",
   "teks-panjang": "textarea", textarea: "textarea",
   pilihan: "choice", choice: "choice",
+  "pilihan-banyak": "multi", multi: "multi",
 };
 
 function resolveInputs(inputs, opsi, where) {
   return (inputs || []).map((it) => {
     const label = it.label || it.name || "Kolom";
     const type = TYPE_ALIAS[it.type || "teks-panjang"];
-    if (!type) throw new Error(`${where}: tipe "${it.type}" tidak dikenal. Pakai: teks, teks-panjang, atau pilihan.`);
+    if (!type) throw new Error(`${where}: tipe "${it.type}" tidak dikenal. Pakai: teks, teks-panjang, pilihan, atau pilihan-banyak.`);
     const listKey = it.opsi || it.options;
-    if (type === "choice" && listKey && !(listKey in opsi)) {
+    if ((type === "choice" || type === "multi") && listKey && !(listKey in opsi)) {
       throw new Error(`${where}: daftar opsi "${listKey}" tidak ada di opsi.js.`);
     }
     return {
@@ -98,7 +99,8 @@ function resolveInputs(inputs, opsi, where) {
       placeholder: it.placeholder || "",
       initial: type === "choice" ? "" : String(it.isi ?? ""),
       rows: it.baris || it.rows || 0,
-      groups: type === "choice" ? toGroups(opsi[listKey]) : [],
+      groups: type === "choice" || type === "multi" ? toGroups(opsi[listKey]) : [],
+      prefix: it.penomoran || "",
       allowCustom: it.isiSendiri !== false,
       customPlaceholder: it.placeholderIsiSendiri || `Tulis ${label.toLowerCase()} sendiri`,
     };
