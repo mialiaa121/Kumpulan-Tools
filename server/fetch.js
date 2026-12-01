@@ -27,12 +27,12 @@ function authorized(request, url, env) {
 
 const LANDING = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egrow Tools MCP</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#100c18;color:#fff;font-family:'Fredoka',system-ui,sans-serif;padding:20px}
-.box{max-width:480px;width:100%;background:#1b1724;border:1px solid #2d2542;border-radius:22px;padding:24px}
-h1{margin:0 0 6px;font-size:1.4rem}p{color:#b9acd6;font-size:.95rem;line-height:1.5}
-code{display:block;word-break:break-all;background:#15111d;border:1px solid #2d2542;border-radius:12px;padding:12px;color:#dccbff;margin:10px 0}
-a{color:#b79bf5}.ok{color:#6be3a4;font-weight:500}</style></head><body><div class="box">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffe8f1;color:#6b1c3f;font-family:'Inter',system-ui,sans-serif;padding:20px}
+.box{max-width:480px;width:100%;background:#fff;border:1.5px solid #f6c4d8;border-radius:22px;padding:24px}
+h1{margin:0 0 6px;font-size:1.4rem}p{color:#b0648a;font-size:.95rem;line-height:1.5}
+code{display:block;word-break:break-all;background:#fff7fb;border:1.5px solid #f6c4d8;border-radius:12px;padding:12px;color:#8a3a5f;margin:10px 0}
+a{color:#ec5d93}.ok{color:#1f9d63;font-weight:500}</style></head><body><div class="box">
 <h1>Egrow Tools MCP</h1><p class="ok">Server aktif.</p>
 <p>Tempel alamat ini di ChatGPT (Settings → Apps / Connectors):</p><code id="u">/mcp</code>
 <p><a href="/preview">Lihat tampilan widget</a> (pratinjau tanpa ChatGPT).</p></div>
