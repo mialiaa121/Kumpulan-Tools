@@ -170,7 +170,8 @@ export default {
       type: "teks-panjang",
       baris: 4,
       opsional: true,
-      placeholder: "Tombol Navigasi dengan bentuk membulat yang konsisten. Semua objek memiliki bentuk membulat, tekstur plastik halus mengilap (glossy), warna cerah, pencahayaan lembut, bayangan halus, serta kualitas render tinggi seperti animasi Pixar. Dominasi warna biru langit, putih, hijau toska, dan biru muda. Tambahkan elemen dekorasi berupa tetesan air, molekul, ikon sains, daun, gelembung, dan partikel cahaya. Gaya Visual dengan tampilan modern, bersih, edukatif, dan menarik untuk siswa SMP. Resolusi Ultra HD.",
+      isi: "Tombol Navigasi dengan bentuk membulat yang konsisten. Semua objek memiliki bentuk membulat, tekstur plastik halus mengilap (glossy), warna cerah, pencahayaan lembut, bayangan halus, serta kualitas render tinggi seperti animasi Pixar. Dominasi warna biru langit, putih, hijau toska, dan biru muda. Tambahkan elemen dekorasi berupa tetesan air, molekul, ikon sains, daun, gelembung, dan partikel cahaya. Gaya Visual dengan tampilan modern, bersih, edukatif, dan menarik untuk siswa SMP. Resolusi Ultra HD.",
+      placeholder: "Tulis instruksi tambahan di sini",
     },
   ],
 };
