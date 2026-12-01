@@ -5,7 +5,7 @@ export default {
   label: "Affiliate AI",
   description: "",
   cover: "",
-  order: 5,
+  order: 13,
 
   inputs: [
   {
