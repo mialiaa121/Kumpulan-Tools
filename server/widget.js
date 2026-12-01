@@ -390,13 +390,6 @@ const CLIENT = String.raw`(function () {
     window.scrollTo({ top: 0 });
     document.body.scrollTop = 0;
     resize();
-    // Form panjang lebih nyaman di layar penuh (kalau ChatGPT mengizinkan).
-    try {
-      const h = host();
-      if (t.fields.length > 8 && typeof h.requestDisplayMode === "function" && h.displayMode !== "fullscreen") {
-        Promise.resolve(h.requestDisplayMode({ mode: "fullscreen" })).catch(() => {});
-      }
-    } catch (e) {}
   }
 
   function setStatus(msg, kind) {
@@ -405,6 +398,20 @@ const CLIENT = String.raw`(function () {
     el.textContent = msg || "";
     el.className = "status" + (kind ? " " + kind : "");
     resize();
+  }
+
+  // Setelah brief terkirim: widget dikosongkan dan dikecilkan, tanpa tulisan apa pun.
+  function collapse() {
+    app.innerHTML = "";
+    document.documentElement.style.background = "transparent";
+    document.body.style.cssText = "margin:0;padding:0;border:0;background:transparent;height:1px;min-height:0;max-height:1px;overflow:hidden";
+    try {
+      const h = host();
+      if (h.displayMode === "fullscreen" && typeof h.requestDisplayMode === "function") {
+        Promise.resolve(h.requestDisplayMode({ mode: "inline" })).catch(() => {});
+      }
+      if (typeof h.notifyIntrinsicHeight === "function") h.notifyIntrinsicHeight();
+    } catch (e) {}
   }
 
   function start() {
@@ -442,11 +449,13 @@ const CLIENT = String.raw`(function () {
     btn.disabled = true;
     Promise.resolve()
       .then(() => h.sendFollowUpMessage({ prompt: prompt }))
-      .then(() => setStatus("Brief terkirim ke chat. ChatGPT sedang mengerjakannya.", "ok"))
-      .catch(() => setStatus("Gagal mengirim ke chat. Coba tekan Mulai sekali lagi.", "err"))
-      .then(() => {
-        btn.disabled = false;
-      });
+      .then(
+        () => collapse(),
+        () => {
+          setStatus("Gagal mengirim ke chat. Coba tekan Mulai sekali lagi.", "err");
+          btn.disabled = false;
+        }
+      );
   }
 
   function sync() {
