@@ -1,15 +1,16 @@
 {
-  "name": "konten-generator",
-  "version": "1.0.0",
+  "name": "egrow-tools-mcp",
+  "version": "2.1.0",
   "private": true,
+  "type": "module",
+  "description": "Egrow Tools sebagai MCP server untuk ChatGPT, jalan di Cloudflare Workers.",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "node scripts/build-catalog.js",
+    "dev": "node dev.js",
+    "deploy": "wrangler deploy",
+    "test": "node test/smoke.js"
   },
-  "dependencies": {
-    "next": "^15.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   }
 }

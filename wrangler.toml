@@ -1,0 +1,8 @@
+name = "egrow-tools-mcp"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Sebelum deploy, isi folder data/ dibundel dulu ke server/catalog.generated.js
+[build]
+command = "node scripts/build-catalog.js"
+watch_dir = "data"

@@ -1,52 +1,46 @@
-# Generator Brief Konten
+# Egrow Tools — MCP untuk ChatGPT (Cloudflare Worker)
 
-Pilih jenis konten, isi brief, klik Generate: ChatGPT terbuka dengan knowledge + brief.
+Kumpulan tools pembuat konten yang jalan di dalam ChatGPT. Tampilan menu dan form tetap seperti sebelumnya,
+isi prompt tetap di folder `data/`.
 
-## Menambah tools baru
-1. Salin folder `data/_template`, ganti namanya, misalnya `data/Faktaunik`.
-2. Isi tiga file di dalamnya:
-   - `input.js`: nama, ikon, dan kolom apa saja yang diisi user.
-   - `opsi.js`: daftar pilihan untuk kolom bertipe "pilihan" (misalnya gaya visual, jumlah scene).
-   - `prompt.js`: kalimat pembuka dan knowledge yang dikirim ke ChatGPT.
-3. Simpan (commit). Vercel otomatis deploy, dan tools baru muncul di halaman awal.
+## Cara kerja
+1. Di ChatGPT, tool `tampilkan_tools` menampilkan menu, lalu form brief (widget).
+2. User isi brief dan tekan **Mulai**. Brief terkirim ke chat.
+3. ChatGPT memanggil `buat_konten`, yang mengembalikan instruction + knowledge dari `data/` + brief,
+   lalu ChatGPT langsung menulis hasilnya.
 
-Folder atau file di `data/` yang namanya diawali garis bawah (`_`) tidak tampil di aplikasi.
+User juga bisa langsung mengetik, misalnya "buatkan animasi AI tentang kucing".
 
-## input.js
-- `label`, `description`, `order`: nama kartu, penjelasan di halaman brief, dan urutan tampil.
-- `cover`: gambar sampul kartu (opsional). Taruh gambarnya di folder `public/covers/`, lalu tulis nama filenya. Rasio terbaik 16:9. Kalau kosong, sampul dibuat otomatis dari nama tools.
-- `color`: warna sampul otomatis, kode hex (opsional). Default ungu.
-- `inputs`: daftar kolom, urutannya = urutan di form. Tiap kolom punya:
-  - `label`: tulisan di atas kolom
-  - `type`: `teks` (satu baris), `teks-panjang` (kotak besar), atau `pilihan`
-  - `wajib: true`: user harus mengisi dulu sebelum bisa klik Generate
-  - `opsi`: nama daftar di `opsi.js` (untuk `pilihan`)
-  - `isi`: teks awal yang sudah terisi di kolom dan bisa diedit user (untuk `teks` / `teks-panjang`).
-  - `baris`: tinggi kotak untuk `teks-panjang` (berguna kalau `isi` panjang).
-  - `placeholder`: tulisan petunjuk. Untuk `pilihan`, ini jadi tulisan awal di dropdown.
-  - `isiSendiri: false`: menyembunyikan pilihan "Isi sendiri…" (default tampil)
+## Deploy ke Cloudflare Workers
+Worker tidak bisa membaca folder `data/` saat berjalan, jadi isinya dibundel otomatis saat deploy
+(`scripts/build-catalog.js`, dipanggil dari `wrangler.toml`).
 
-## opsi.js
-Tiap daftar boleh berbentuk daftar biasa `["3 scene", "4 scene"]`, atau berkelompok
-`{ "3D": ["..."], "2D": ["..."] }`. Menambah pilihan = menambah satu baris teks (jangan lupa koma).
+**Lewat GitHub (Workers Builds):** Workers & Pages → Create → Import a repository → pilih repo ini.
+Build command boleh kosong (sudah diatur di `wrangler.toml`). Deploy command: `npx wrangler deploy`.
+Nama Worker di dashboard harus sama dengan `name` di `wrangler.toml` (`egrow-tools-mcp`), ubah kalau perlu.
 
-## prompt.js
-- `instruction`: kalimat pembuka (opsional).
-- `knowledge`: teks knowledge di antara tanda backtick. Kalau teksmu mengandung tanda backtick, `${`, atau `\`, tulis dengan garis miring di depannya.
-- Untuk teks panjang, hapus `knowledge` dari `prompt.js` dan taruh teksnya di file `.txt` di folder yang sama. Semua `.txt` / `.md` di folder itu digabung berurutan sesuai nama file (`01-...`, `02-...`).
-- `knowledge` juga boleh berupa daftar `[`A`, `B`]` untuk beberapa knowledge yang dikirim berurutan.
+**Lewat terminal:** `npm install` lalu `npm run deploy`.
 
-## Mengubah judul dan nama brand
-Edit `data/_site.md`: `brand`, `tagline`, `title`, `logo`.
+Setelah jadi:
+1. Buka `https://egrow-tools-mcp.AKUN.workers.dev/` untuk memastikan server aktif.
+   Pratinjau tampilan ada di `/preview` (langsung ke form: `/preview?tool=animasiai`).
+2. Di ChatGPT: aktifkan Developer mode (Settings → Apps / Connectors → Advanced), buat app baru
+   dengan URL `https://egrow-tools-mcp.AKUN.workers.dev/mcp` dan autentikasi "No authentication".
 
-## Cara lama (masih jalan)
-File `data/nama.md` atau `.txt` dengan baris `fields:` di bagian atas, dan folder berisi banyak `.md`/`.txt`
-(dengan `_info.md`) tetap berfungsi. Daftar pilihannya ada di `data/_opsi/*.txt`.
-Disarankan pindah ke cara baru di atas.
+## Kunci akses (opsional, disarankan)
+Karena knowledge adalah produk, endpoint bisa dikunci. Di Cloudflare: Worker → Settings → Variables and Secrets →
+tambah secret `MCP_KEY` berisi teks rahasia. Lalu pakai URL `.../mcp?key=TEKS_RAHASIA` di ChatGPT.
 
-## Jalankan lokal (opsional)
-    npm install
-    npm run dev
+## Menambah / mengubah tools (sama seperti sebelumnya)
+Salin `data/_template`, ganti namanya, isi `input.js`, `opsi.js`, `prompt.js`. Commit, lalu Cloudflare deploy ulang.
+Format ketiga file itu tidak berubah. Folder berawalan `_` tidak tampil.
+Setelah menambah tools baru, buka pengaturan app di ChatGPT lalu Refresh agar daftarnya terbaca ulang.
 
-## Deploy
-Push ke GitHub, import repo di Vercel. Tidak perlu environment variable.
+## Teks tampilan
+Edit `data/_site.md`: `brand`, `tagline`, `title`, `logo`, `back_label`, `start_label`.
+File logo ditaruh di folder `data/` (pakai gambar kecil, sekitar 200px).
+
+## Uji lokal (opsional)
+    node scripts/build-catalog.js
+    node dev.js      # MCP di http://localhost:3000/mcp, pratinjau di /preview
+    npm test
