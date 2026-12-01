@@ -14,7 +14,7 @@ export default {
   color: "#D3B0E8",
 
   // Urutan tampil di halaman awal
-  order: 1,
+  order: 6,
 
   // Daftar kolom, urutannya = urutan di form.
   inputs: [
