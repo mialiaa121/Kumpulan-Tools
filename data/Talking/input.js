@@ -5,7 +5,7 @@ export default {
   label: "Talking Head",
   description: "",
   cover: "",
-  order: 5,
+  order: 12,
 
   inputs: [
   {
