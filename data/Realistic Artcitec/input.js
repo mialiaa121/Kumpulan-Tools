@@ -5,7 +5,7 @@ export default {
   label: "Foto Realistis",
   description: "",
   cover: "",
-  order: 10,
+  order: 11,
 
   inputs: [
   {
