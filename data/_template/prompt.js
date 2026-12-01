@@ -11,9 +11,11 @@ export default {
   // PENTING: kalau teksmu mengandung tanda ` atau ${ atau \ , tulis dengan
   // garis miring di depannya: \` atau \${ atau \\
   //
-  // Cara lebih mudah untuk teks panjang: hapus bagian knowledge ini, lalu
-  // taruh teksnya di file .txt di folder yang sama (misalnya knowledge.txt).
-  // Semua file .txt / .md di folder ini otomatis digabung berurutan sesuai nama file.
+  // SKILL TAMBAHAN (opsional): taruh file .md atau .txt di folder tools ini (contoh: skill.md,
+  // 1-gaya.md, 2-kuis.md). Semua file itu dibaca otomatis, diurutkan sesuai nama file, lalu
+  // ditambahkan ke knowledge di bawah untuk memperkuatnya. Kalau tidak ada file md/txt,
+  // yang dipakai hanya knowledge di prompt.js ini. Lihat contoh di data/_template/skill.md.
+  // File yang namanya diawali "_" dan README.md diabaikan.
   //
   // Knowledge juga boleh berupa daftar, dikirim berurutan:
   //   knowledge: [`Knowledge A ...`, `Knowledge B ...`],
