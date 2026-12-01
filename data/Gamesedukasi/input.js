@@ -5,7 +5,7 @@ export default {
   label: "Game Edukasi AI",
   description: "",
   cover: "",
-  order: 3,
+  order: 4,
 
   inputs: [
   {
