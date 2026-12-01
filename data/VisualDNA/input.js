@@ -5,7 +5,7 @@ export default {
   label: "Visual DNA",
   description: "",
   cover: "",
-  order: 4,
+  order: 10,
 
   inputs: [
 ],
