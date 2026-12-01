@@ -62,7 +62,7 @@ input::placeholder,textarea::placeholder{color:#6f6590}
 textarea{resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(178,75,232,.25)}
 .field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--err);background:rgba(255,107,122,.08)}
-.checks{display:grid;gap:2px;max-height:272px;overflow:auto;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px}
+.checks{display:grid;gap:2px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px}
 .check{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;font-size:.9rem;color:var(--soft);cursor:pointer;line-height:1.35}
 .check input{flex:none;width:18px;height:18px;margin:1px 0 0;padding:0;accent-color:#b24be8;cursor:pointer}
 .check-group{margin:8px 0 2px;font-size:.76rem;color:var(--muted);letter-spacing:.06em}
