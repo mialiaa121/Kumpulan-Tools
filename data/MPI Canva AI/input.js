@@ -15,7 +15,7 @@ export default {
   label: "MPI CANVA AI",
   description: "Media pembelajaran interaktif untuk PAUD sampai mahasiswa. Hasilnya prompt gambar siap salin untuk setiap slide.",
   cover: "",
-  order: 3,
+  order: 5,
 
   inputs: [
     // ---------------- Kelas dan mata pelajaran ----------------
