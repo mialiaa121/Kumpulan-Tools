@@ -5,7 +5,7 @@ export default {
   label: "Narator Animasi",
   description: "",
   cover: "",
-  order: 3,
+  order: 8,
 
   inputs: [
   {
