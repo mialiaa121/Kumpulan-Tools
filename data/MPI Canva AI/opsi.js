@@ -174,6 +174,7 @@ export default {
     "Block ala Minecraft",
     "Mainan/Miniatur",
     "Realistis",
+    "3D Soft Plasticky Toy",
     "3D Pixar",
     "3D Disney",
     "3D DreamWorks",
