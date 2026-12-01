@@ -1,8 +1,167 @@
-// OPSI: daftar pilihan untuk kolom bertipe "pilihan".
-// Tambah pilihan = tambah satu baris teks di dalam daftar.
+// OPSI: daftar pilihan untuk kolom bertipe "pilihan" dan "pilihan-banyak".
+// Tambah pilihan = tambah satu baris teks di dalam daftar. Jangan lupa koma di akhir baris.
+// kelas dan mapel berbentuk { "nama jenjang": [pilihan] }. Nama jenjang harus sama persis dengan daftar jenjang.
 
 export default {
+  "jenjang": [
+    "PAUD / TK",
+    "SD / MI",
+    "SMP / MTs",
+    "SMA / MA / SMK",
+    "Mahasiswa / Perguruan Tinggi"
+  ],
+  "kelas": {
+    "PAUD / TK": [
+      "Kelompok Bermain (usia 3–4 tahun)",
+      "TK A (usia 4–5 tahun)",
+      "TK B (usia 5–6 tahun)"
+    ],
+    "SD / MI": [
+      "Kelas 1 (Fase A)",
+      "Kelas 2 (Fase A)",
+      "Kelas 3 (Fase B)",
+      "Kelas 4 (Fase B)",
+      "Kelas 5 (Fase C)",
+      "Kelas 6 (Fase C)"
+    ],
+    "SMP / MTs": [
+      "Kelas 7 (Fase D)",
+      "Kelas 8 (Fase D)",
+      "Kelas 9 (Fase D)"
+    ],
+    "SMA / MA / SMK": [
+      "Kelas 10 (Fase E)",
+      "Kelas 11 (Fase F)",
+      "Kelas 12 (Fase F)"
+    ],
+    "Mahasiswa / Perguruan Tinggi": [
+      "Semester 1",
+      "Semester 2",
+      "Semester 3",
+      "Semester 4",
+      "Semester 5",
+      "Semester 6",
+      "Semester 7",
+      "Semester 8",
+      "Pascasarjana (S2)",
+      "Pascasarjana (S3)"
+    ]
+  },
+  "mapel": {
+    "PAUD / TK": [
+      "Nilai Agama dan Budi Pekerti",
+      "Jati Diri (sosial dan emosional)",
+      "Literasi (mengenal huruf dan bahasa)",
+      "Matematika awal (angka, bentuk, pola)",
+      "Sains awal (alam dan lingkungan)",
+      "Teknologi dan Rekayasa awal",
+      "Seni dan Kreativitas",
+      "Motorik kasar dan halus",
+      "Kebiasaan hidup bersih dan sehat"
+    ],
+    "SD / MI": [
+      "Pendidikan Agama dan Budi Pekerti",
+      "Pendidikan Pancasila",
+      "Bahasa Indonesia",
+      "Matematika",
+      "IPAS (Ilmu Pengetahuan Alam dan Sosial)",
+      "IPA",
+      "IPS",
+      "Bahasa Inggris",
+      "PJOK",
+      "Seni dan Budaya",
+      "Informatika",
+      "Muatan Lokal / Bahasa Daerah"
+    ],
+    "SMP / MTs": [
+      "Pendidikan Agama dan Budi Pekerti",
+      "Pendidikan Pancasila",
+      "Bahasa Indonesia",
+      "Matematika",
+      "IPA",
+      "IPS",
+      "Bahasa Inggris",
+      "Informatika",
+      "PJOK",
+      "Seni dan Budaya",
+      "Prakarya",
+      "Bahasa Daerah"
+    ],
+    "SMA / MA / SMK": [
+      "Pendidikan Agama dan Budi Pekerti",
+      "Pendidikan Pancasila",
+      "Bahasa Indonesia",
+      "Bahasa Inggris",
+      "Matematika",
+      "Matematika Tingkat Lanjut",
+      "Fisika",
+      "Kimia",
+      "Biologi",
+      "Ekonomi",
+      "Geografi",
+      "Sosiologi",
+      "Sejarah",
+      "Antropologi",
+      "Informatika",
+      "PJOK",
+      "Seni dan Budaya",
+      "Projek IPAS",
+      "Dasar-dasar Program Keahlian (SMK)",
+      "Mata pelajaran kejuruan (SMK)",
+      "Prakarya dan Kewirausahaan"
+    ],
+    "Mahasiswa / Perguruan Tinggi": [
+      "Pendidikan Pancasila",
+      "Pendidikan Kewarganegaraan",
+      "Bahasa Indonesia",
+      "Bahasa Inggris",
+      "Matematika Dasar / Kalkulus",
+      "Statistika",
+      "Fisika Dasar",
+      "Kimia Dasar",
+      "Biologi Dasar",
+      "Pengantar Psikologi",
+      "Pengantar Manajemen",
+      "Pengantar Akuntansi",
+      "Pengantar Ilmu Ekonomi",
+      "Pengantar Ilmu Hukum",
+      "Pengantar Ilmu Komunikasi",
+      "Algoritma dan Pemrograman",
+      "Basis Data",
+      "Jaringan Komputer",
+      "Metodologi Penelitian",
+      "Kewirausahaan",
+      "Pengantar Pendidikan",
+      "Strategi dan Media Pembelajaran"
+    ]
+  },
+  "strukturSlide": [
+    "halaman cover dengan judul",
+    "narasi teks dan ajakan untuk belajar",
+    "petunjuk penggunaan dan navigasi",
+    "pilihan menu yang terdiri dari tujuan pembelajaran, materi pembelajaran, video dan kuis",
+    "identitas modul (judul, jenjang, kelas, mata pelajaran)",
+    "capaian dan tujuan pembelajaran",
+    "apersepsi atau pertanyaan pemantik",
+    "peta konsep",
+    "materi pembelajaran meliputi pengertian",
+    "materi pembelajaran (penjelasan rinci dan sub materi)",
+    "contoh dan ilustrasi dalam kehidupan sehari-hari",
+    "studi kasus atau permasalahan kontekstual",
+    "fakta menarik",
+    "aktivitas atau eksperimen sederhana",
+    "halaman untuk video pembelajaran",
+    "latihan interaktif",
+    "tugas atau proyek",
+    "halaman untuk kuis",
+    "rangkuman materi",
+    "refleksi diri",
+    "glosarium",
+    "penutup dan ucapan terima kasih",
+    "daftar pustaka dan sumber gambar"
+  ],
   "gayaVisual": [
+    "Otomatis dipilihkan AI",
     "Anime",
     "Kartun 2D klasik",
     "Kartun flat modern",
@@ -66,40 +225,29 @@ export default {
     "2D Hand-Drawn",
     "Miniature Diorama"
   ],
-  "jumlahScene": [
-    "3 scene",
-    "4 scene",
-    "5 scene",
-    "6 scene",
-    "7 scene",
-    "8 scene",
-    "9 scene",
-    "10 scene",
-    "12 scene",
-    "15 scene",
-    "20 scene"
+  "rasio": [
+    "16:9",
+    "4:3",
+    "9:16",
+    "1:1"
   ],
-  "strukturSlide": [
-    "halaman cover dengan judul",
-    "narasi teks dan ajakan untuk belajar",
-    "petunjuk penggunaan dan navigasi",
-    "pilihan menu yang terdiri dari tujuan pembelajaran, materi pembelajaran, video dan kuis",
-    "identitas modul (judul, jenjang, kelas, mata pelajaran)",
-    "capaian dan tujuan pembelajaran",
-    "apersepsi atau pertanyaan pemantik",
-    "peta konsep",
-    "materi pembelajaran meliputi pengertian",
-    "materi pembelajaran (penjelasan rinci dan sub materi)",
-    "contoh dan ilustrasi dalam kehidupan sehari-hari",
-    "fakta menarik",
-    "aktivitas atau eksperimen sederhana",
-    "halaman untuk video pembelajaran",
-    "latihan interaktif",
-    "halaman untuk kuis",
-    "rangkuman materi",
-    "refleksi diri",
-    "glosarium",
-    "penutup dan ucapan terima kasih",
-    "daftar pustaka dan sumber gambar"
+  "kesulitan": [
+    "Mudah",
+    "Sedang",
+    "Sulit",
+    "Campuran (mudah → sulit bertahap)"
+  ],
+  "fiturTambahan": [
+    "Tombol navigasi Home, Kembali, dan Lanjut",
+    "Tombol musik latar",
+    "Narasi bersuara",
+    "Karakter pemandu (maskot)",
+    "Efek animasi dan transisi",
+    "Bintang dan poin"
+  ],
+  "generator": [
+    "Canva AI",
+    "Gemini",
+    "ChatGPT"
   ]
 };
