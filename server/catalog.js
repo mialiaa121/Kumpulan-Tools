@@ -91,15 +91,34 @@ function resolveInputs(inputs, opsi, where) {
     if ((type === "choice" || type === "multi") && listKey && !(listKey in opsi)) {
       throw new Error(`${where}: daftar opsi "${listKey}" tidak ada di opsi.js.`);
     }
+    // Dropdown bertingkat: opsi.js berisi { "nilai induk": [pilihan...] }.
+    let deps = null;
+    if (it.bergantung) {
+      const map = opsi[listKey];
+      if (!map || typeof map !== "object" || Array.isArray(map)) {
+        throw new Error(`${where}: kolom "${label}" memakai bergantung, jadi daftar "${listKey}" harus berbentuk { "nilai induk": [pilihan] }.`);
+      }
+      deps = Object.fromEntries(Object.entries(map).map(([k, v]) => [k, (v || []).map(String)]));
+    }
     return {
       name: it.name || slugify(label),
       label,
       type,
       required: Boolean(it.wajib || it.required),
+      optional: Boolean(it.opsional),
       placeholder: it.placeholder || "",
-      initial: type === "choice" ? "" : String(it.isi ?? ""),
+      initial: type === "choice" ? String(it.bawaan ?? "") : String(it.isi ?? ""),
       rows: it.baris || it.rows || 0,
-      groups: type === "choice" || type === "multi" ? toGroups(opsi[listKey]) : [],
+      groups: (type === "choice" || type === "multi") && !deps ? toGroups(opsi[listKey]) : [],
+      section: it.kelompok || "",
+      dependsOn: it.bergantung || "",
+      deps,
+      waitText: it.placeholderInduk || "",
+      chip: it.tampil === "chip",
+      defaultChoice: it.bawaan ? String(it.bawaan) : "",
+      defaultPicks: Array.isArray(it.terpilih) ? it.terpilih.map(String) : [],
+      other: Boolean(it.lainnya),
+      hint: it.catatan || "",
       prefix: it.penomoran || "",
       allowCustom: it.isiSendiri !== false,
       customPlaceholder: it.placeholderIsiSendiri || `Tulis ${label.toLowerCase()} sendiri`,

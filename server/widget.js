@@ -75,6 +75,19 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);b
 .generate:hover{filter:brightness(1.07)}
 .generate:active{transform:scale(.99)}
 .generate:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+fieldset.panel{margin:0 0 20px;min-width:0}
+fieldset.panel legend{padding:0 10px;font-weight:700;font-size:1.05rem;color:#fff}
+.sections{display:grid;gap:4px}
+.actions{margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:9px 16px;border-radius:14px;cursor:pointer;background:var(--surface-2);border:1px solid var(--line);color:var(--soft);
+  font-size:.92rem;font-weight:500;line-height:1.25;text-align:left;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:rgba(178,75,232,.65)}
+.chip[aria-pressed="true"]{background:rgba(178,75,232,.24);border-color:var(--brand);color:#fff}
+select:disabled{opacity:.5;cursor:not-allowed}
+.other{margin-top:2px}
+.other[hidden]{display:none}
+.field.invalid .chips{outline:1px solid var(--err);outline-offset:4px;border-radius:14px}
 .status{margin:14px 0 0;padding:11px 13px;border-radius:10px;font-size:.9rem;background:rgba(178,75,232,.12);border-left:4px solid var(--brand)}
 .status.ok{background:rgba(107,227,164,.1);border-left-color:var(--ok)}
 .status.err{background:rgba(255,107,122,.1);border-left-color:var(--err)}
@@ -149,14 +162,25 @@ const CLIENT = String.raw`(function () {
     resize();
   }
 
+  const flat = (f) => (f.groups || []).reduce((acc, g) => acc.concat(g.items), []);
+  const OTHER = "__other__";
+  // Kotak teks "bisa diedit" hanya untuk kolom pilihan biasa. Dropdown bertingkat, chip, dan "Lainnya" tidak memakainya.
+  const hasCustom = (f) => f.allowCustom && !f.chip && !f.deps && !f.other;
+
   function fieldHtml(f, i) {
     const id = "f-" + i;
     let control = "";
     const rows = f.rows || 4;
+    const custom = hasCustom(f);
     if (f.type === "textarea") {
       control = '<textarea id="' + id + '" rows="' + rows + '" placeholder="' + esc(f.placeholder) + '"></textarea>';
     } else if (f.type === "text") {
       control = '<input id="' + id + '" type="text" placeholder="' + esc(f.placeholder) + '">';
+    } else if (f.chip) {
+      control =
+        '<div class="chips" id="c-' + i + '" role="group" aria-label="' + esc(f.label) + '">' +
+        flat(f).map((o) => '<button type="button" class="chip" aria-pressed="false" data-v="' + esc(o) + '">' + esc(o) + "</button>").join("") +
+        "</div>" + (f.type === "multi" ? '<small class="hint">Boleh pilih lebih dari satu.</small>' : "");
     } else if (f.type === "multi") {
       const boxes = (f.groups || [])
         .map((g) =>
@@ -167,7 +191,7 @@ const CLIENT = String.raw`(function () {
       control =
         '<div class="checks" role="group" aria-label="' + esc(f.label) + '">' + boxes + "</div>" +
         '<small class="hint">Boleh pilih lebih dari satu.</small>' +
-        (f.allowCustom
+        (custom
           ? '<textarea id="' + id + '" rows="' + (f.rows || 5) + '" aria-label="' + esc(f.label) + ' (bisa diedit)" placeholder="' + esc(f.customPlaceholder) + '"></textarea>'
           : "");
     } else {
@@ -178,15 +202,45 @@ const CLIENT = String.raw`(function () {
         })
         .join("");
       control =
-        '<select id="s-' + i + '"><option value="">' + esc(f.placeholder || "Pilih " + f.label.toLowerCase()) + "</option>" + opts + "</select>" +
-        (f.allowCustom
+        '<select id="s-' + i + '"><option value="">' + esc(f.placeholder || "Pilih " + f.label.toLowerCase()) + "</option>" + opts +
+        (f.other ? '<option value="' + OTHER + '">Lainnya (tulis sendiri)</option>' : "") + "</select>" +
+        (f.other ? '<input class="other" id="o-' + i + '" type="text" hidden placeholder="' + esc(f.customPlaceholder) + '" aria-label="' + esc(f.label) + ' (tulis sendiri)">' : "") +
+        (custom
           ? '<textarea id="' + id + '" rows="' + (f.rows || 2) + '" aria-label="' + esc(f.label) + ' (bisa diedit)" placeholder="' + esc(f.customPlaceholder) + '"></textarea>'
           : "");
     }
     return (
-      '<div class="field" data-i="' + i + '"><label for="' + (f.type === "choice" && !f.allowCustom ? "s-" + i : id) + '">' +
-      esc(f.label) + (f.required ? "<em> (wajib)</em>" : "") + "</label>" +
+      '<div class="field" data-i="' + i + '"><label for="' + (f.type === "choice" && !custom ? "s-" + i : id) + '">' +
+      esc(f.label) + (f.required ? "<em> (wajib)</em>" : f.optional ? "<em> (opsional)</em>" : "") + "</label>" +
+      (f.hint ? '<small class="hint">' + esc(f.hint) + "</small>" : "") +
       '<small class="error">Kolom ini wajib diisi</small>' + control + "</div>"
+    );
+  }
+
+  function formHtml(t) {
+    const secs = [];
+    t.fields.forEach((f, i) => {
+      const last = secs[secs.length - 1];
+      if (last && last.title === (f.section || "")) last.items.push(i);
+      else secs.push({ title: f.section || "", items: [i] });
+    });
+    const status = '<p class="status" id="status" role="status" aria-live="polite"></p>';
+    const go = '<button class="generate" id="go">' + "__START__" + "</button>" + status;
+    // Tanpa kelompok: satu panel seperti biasa.
+    if (secs.length === 1 && !secs[0].title) {
+      return '<div class="panel"><div class="form">' + t.fields.map(fieldHtml).join("") + "</div>" + go + "</div>";
+    }
+    return (
+      '<div class="sections">' +
+      secs
+        .map(
+          (sc) =>
+            '<fieldset class="panel">' + (sc.title ? "<legend>" + esc(sc.title) + "</legend>" : "") +
+            '<div class="form" style="margin:0">' + sc.items.map((i) => fieldHtml(t.fields[i], i)).join("") + "</div></fieldset>"
+        )
+        .join("") +
+      "</div>" +
+      '<div class="actions">' + go + "</div>"
     );
   }
 
@@ -195,6 +249,7 @@ const CLIENT = String.raw`(function () {
     const { site } = state.catalog;
     state.tool = t;
     state.values = {};
+    const watchers = {};
     t.fields.forEach((f) => {
       if (f.initial) state.values[f.name] = f.initial;
     });
@@ -205,9 +260,8 @@ const CLIENT = String.raw`(function () {
       '<button class="back" id="back">← ' + esc(site.backLabel || "Kembali") + "</button>" +
       '<h1 class="page-title">' + esc(t.label) + '</h1><span class="bar"></span>' +
       (t.description ? '<p class="page-sub">' + esc(t.description) + "</p>" : "") +
-      '<div class="panel"><div class="form">' + t.fields.map(fieldHtml).join("") + "</div>" +
-      '<button class="generate" id="go">' + esc(site.startLabel || "Mulai") + "</button>" +
-      '<p class="status" id="status" role="status" aria-live="polite"></p></div></main>';
+      formHtml(t).replace("__START__", esc(site.startLabel || "Mulai")) +
+      "</main>";
 
     document.getElementById("back").addEventListener("click", renderHome);
     document.getElementById("go").addEventListener("click", start);
@@ -215,21 +269,54 @@ const CLIENT = String.raw`(function () {
     t.fields.forEach((f, i) => {
       const main = document.getElementById("f-" + i);
       const sel = document.getElementById("s-" + i);
+      const other = document.getElementById("o-" + i);
       const field = app.querySelector('.field[data-i="' + i + '"]');
       const set = (v) => {
         state.values[f.name] = v;
         if (v.trim()) field.classList.remove("invalid");
+        (watchers[f.name] || []).forEach((fn) => fn());
       };
+
       if (main) {
         main.value = state.values[f.name] || "";
         main.addEventListener("input", () => {
           set(main.value);
-          if (sel) {
-            const all = (f.groups || []).reduce((a, g) => a.concat(g.items), []);
-            sel.value = all.indexOf(main.value) >= 0 ? main.value : "";
-          }
+          if (sel) sel.value = flat(f).indexOf(main.value) >= 0 ? main.value : "";
         });
       }
+
+      // Chip (pilih satu atau banyak)
+      if (f.chip) {
+        const btns = field.querySelectorAll(".chip");
+        const paint = (picked) => btns.forEach((b) => b.setAttribute("aria-pressed", picked.indexOf(b.dataset.v) >= 0 ? "true" : "false"));
+        if (f.type === "multi") {
+          let picked = (f.defaultPicks || []).filter((p) => flat(f).indexOf(p) >= 0);
+          const apply = () => {
+            picked = flat(f).filter((o) => picked.indexOf(o) >= 0);
+            paint(picked);
+            set(picked.join(", "));
+          };
+          btns.forEach((b) =>
+            b.addEventListener("click", () => {
+              const k = picked.indexOf(b.dataset.v);
+              if (k >= 0) picked.splice(k, 1);
+              else picked.push(b.dataset.v);
+              apply();
+            })
+          );
+          apply();
+        } else {
+          const pick = (v) => {
+            paint([v]);
+            set(v);
+          };
+          btns.forEach((b) => b.addEventListener("click", () => pick(b.dataset.v)));
+          if (f.defaultChoice) pick(f.defaultChoice);
+        }
+        return;
+      }
+
+      // Centang (pilihan banyak)
       if (f.type === "multi") {
         const boxes = field.querySelectorAll(".check input");
         const compose = () => {
@@ -244,12 +331,51 @@ const CLIENT = String.raw`(function () {
           if (main) main.value = text;
         };
         boxes.forEach((bx) => bx.addEventListener("change", compose));
+        if ((f.defaultPicks || []).length) {
+          boxes.forEach((bx) => {
+            bx.checked = f.defaultPicks.indexOf(bx.value) >= 0;
+          });
+          compose();
+        }
       }
+
+      // Dropdown
       if (sel) {
+        const parentName = f.dependsOn;
+        const baseLabel = f.placeholder || "Pilih " + f.label.toLowerCase();
+        const fill = () => {
+          if (!f.deps) return;
+          const parentVal = (state.values[parentName] || "").trim();
+          const items = parentVal ? f.deps[parentVal] || [] : [];
+          sel.innerHTML =
+            '<option value="">' + esc(parentVal ? baseLabel : f.waitText || "Pilih " + parentName + " dulu") + "</option>" +
+            items.map((o) => '<option value="' + esc(o) + '">' + esc(o) + "</option>").join("") +
+            (f.other && parentVal ? '<option value="' + OTHER + '">Lainnya (tulis sendiri)</option>' : "");
+          sel.disabled = !parentVal;
+          if (other) {
+            other.hidden = true;
+            other.value = "";
+          }
+          set("");
+        };
+        if (f.deps) {
+          (watchers[parentName] = watchers[parentName] || []).push(fill);
+          fill();
+        }
         sel.addEventListener("change", () => {
+          if (sel.value === OTHER) {
+            other.hidden = false;
+            other.focus();
+            set(other.value.trim());
+            return;
+          }
+          if (other) other.hidden = true;
           set(sel.value);
           if (main) main.value = sel.value;
         });
+        if (other) other.addEventListener("input", () => set(other.value));
+        const first = state.values[f.name];
+        if (first && !f.deps && flat(f).indexOf(first) >= 0) sel.value = first;
       }
     });
     window.scrollTo({ top: 0 });
@@ -274,7 +400,7 @@ const CLIENT = String.raw`(function () {
     if (missing.length) {
       setStatus("Isi dulu kolom yang wajib: " + missing.map((f) => f.label).join(", ") + ".", "err");
       const idx = t.fields.indexOf(missing[0]);
-      const el = document.getElementById("f-" + idx) || document.getElementById("s-" + idx);
+      const el = document.getElementById("f-" + idx) || document.getElementById("s-" + idx) || app.querySelector('.field[data-i="' + idx + '"]');
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "center" });
         el.focus({ preventScroll: true });
