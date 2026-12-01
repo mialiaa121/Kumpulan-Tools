@@ -78,5 +78,28 @@ export default {
     "12 scene",
     "15 scene",
     "20 scene"
+  ],
+  "strukturSlide": [
+    "halaman cover dengan judul",
+    "narasi teks dan ajakan untuk belajar",
+    "petunjuk penggunaan dan navigasi",
+    "pilihan menu yang terdiri dari tujuan pembelajaran, materi pembelajaran, video dan kuis",
+    "identitas modul (judul, jenjang, kelas, mata pelajaran)",
+    "capaian dan tujuan pembelajaran",
+    "apersepsi atau pertanyaan pemantik",
+    "peta konsep",
+    "materi pembelajaran meliputi pengertian",
+    "materi pembelajaran (penjelasan rinci dan sub materi)",
+    "contoh dan ilustrasi dalam kehidupan sehari-hari",
+    "fakta menarik",
+    "aktivitas atau eksperimen sederhana",
+    "halaman untuk video pembelajaran",
+    "latihan interaktif",
+    "halaman untuk kuis",
+    "rangkuman materi",
+    "refleksi diri",
+    "glosarium",
+    "penutup dan ucapan terima kasih",
+    "daftar pustaka dan sumber gambar"
   ]
 };
