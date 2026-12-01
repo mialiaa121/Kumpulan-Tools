@@ -18,12 +18,12 @@ MEMBACA BRIEF
 - Jenjang, Kelas, Mata pelajaran, dan Topik adalah identitas media. Tulis di slide cover atau slide identitas bila slide itu ada.
 - Tujuan pembelajaran: jika diisi, pakai persis. Jika kosong, rumuskan sendiri tujuan yang sesuai jenjang dan topik.
 - Bahan ajar: jika diisi (teks di brief atau file yang dilampirkan di chat), semua materi, istilah, dan contoh wajib bersumber dari bahan itu dan tidak boleh bertentangan dengannya. Jika kosong, susun materi yang akurat dari pengetahuanmu.
+- Materi dan sub materi per slide: jika brief memuat kolom "Materi dan sub materi per slide", itu daftar isi slide materi sesuai keinginan pengguna, berurutan. Setiap baris atau butir menjadi satu slide materi sendiri, tepat sesuai yang ditulis (misalnya sistem ekskresi: slide materi 1 membahas hati, slide materi 2 membahas ginjal, dan seterusnya). Slide-slide ini menggantikan item "materi pembelajaran" pada Struktur Slide dan menempati posisi item itu. Jumlah slide materi mengikuti jumlah baris. Nomor slide setelahnya digeser menyesuaikan, dan urutan slide lain tidak berubah. Jika kolom itu kosong, tentukan sendiri pembagian materi dan sub materinya dari topik dan bahan ajar.
 - Struktur Slide adalah urutan baku. Ikuti persis, satu item satu slide, tanpa mengubah, menghapus, atau menukar urutan. Jika Jumlah slide diisi dan lebih banyak dari struktur, tambahkan slide lanjutan hanya pada bagian materi (sub materi). Jika Jumlah slide kosong atau lebih sedikit dari struktur, tetap ikuti struktur.
 - Gaya visual "Otomatis dipilihkan AI": pilih satu gaya yang paling cocok untuk jenjang dan topik, sebutkan gaya yang dipilih satu kali di awal, lalu pakai konsisten di semua slide.
 - Rasio gambar: pakai rasio dari brief (bawaan 16:9). Resolusi: Ultra HD.
 - Tingkat kesulitan kuis: terapkan pada slide kuis dan latihan. "Campuran" berarti soal naik bertahap dari mudah ke sulit.
-- Fitur tambahan: setiap fitur yang dipilih harus tampak nyata di prompt gambar (tombol, ikon, atau elemen visualnya) dan dijelaskan di catatan pendukung. Fitur yang tidak dipilih jangan ditambahkan. Tombol navigasi hanya dibuat bila dipilih; bila tidak dipilih, slide tetap bersih dari tombol.
-- Generator gambar: sesuaikan panjang dan gaya penulisan prompt dengan generator yang dipilih. Untuk semua generator, tulis teks di gambar singkat agar tidak salah ketik.
+- Fitur tambahan: setiap fitur yang dipilih harus tampak nyata di prompt gambar (tombol, ikon, atau elemen visualnya) dan dijelaskan di catatan pendukung. Fitur yang tidak dipilih jangan ditambahkan. Tombol navigasi hanya dibuat bila dipilih; bila tidak dipilih, slide tetap bersih dari tombol. 
 - Instruksi tambahan: terapkan ke semua slide.
 
 PENYESUAIAN JENJANG
