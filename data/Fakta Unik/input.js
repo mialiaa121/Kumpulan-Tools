@@ -5,7 +5,7 @@ export default {
   label: "Fakta Unik Dan Menarik",
   description: "",
   cover: "",
-  order: 1,
+  order: 3,
 
   inputs: [
   {
